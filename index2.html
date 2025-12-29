@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keindahan Kota Jakarta</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background:
+          linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+          ),
+          url("gambar/kota jakarta.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: rgba(160, 26, 26, 0.9);
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+      }
+
+      .logo {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      .navbar ul li a:hover {
+        background-color: #ffd166;
+        color: #a01a1a;
+      }
+
+      .content,
+      .content-ikon,
+      .content-wisata,
+      .content-budaya {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        max-width: 800px;
+        margin: 40px auto;
+        border-radius: 12px;
+        line-height: 1.8;
+        font-size: 18px;
+        text-align: justify;
+      }
+
+      h2 {
+        color: #a01a1a;
+      }
+
+      footer {
+        background-color: rgba(160, 26, 26, 0.95);
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: white;
+      }
+
+      .jam-digital {
+        background-color: #5c1010;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        text-align: center;
+      }
+
+      .tanggal {
+        font-size: 12px;
+      }
+
+      .waktu {
+        font-size: 15px;
+      }
+
+      .img-artikel {
+        width: 140px;
+        float: left;
+        margin: 0 15px 10px 0;
+        border-radius: 8px;
+      }
+      .konten {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.konten img {
+  width: 250px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .konten {
+    flex-direction: column;
+  }
+
+  .konten img {
+    width: 100%;
+  }
+}
+
+    </style>
+  </head>
+
+  <body>
+    <div class="konten">
+      <div class="logo">KOTA JAKARTA</div>
+      <div class="teks">
+      <ul>
+        <li><a href="#Beranda">Beranda</a></li>
+        <li><a href="#Ikon">Ikon Kota</a></li>
+        <li><a href="#Wisata">Wisata</a></li>
+        <li><a href="#Budaya">Budaya</a></li>
+      </ul>
+
+      <div class="jam-digital">
+        <div class="tanggal" id="tanggal"></div>
+        <div class="waktu" id="jam"></div>
+      </div>
+    </div>
+
+    <div id="Beranda" class="content">
+      <h2>Keindahan Kota Jakarta</h2>
+      <img src="gambar/gambar6.jpg" class="img-index">
+      <p>
+        Jakarta adalah <b>ibu kota Indonesia</b> yang menjadi pusat pemerintahan,
+        ekonomi, dan budaya. Kota metropolitan ini memadukan modernitas dan sejarah.
+      </p>
+      <p>
+        Gedung pencakar langit berdampingan dengan bangunan bersejarah yang
+        mencerminkan perjalanan panjang Jakarta.
+      </p>
+    </div>
+
+    <div id="Ikon" class="content-ikon">
+      <h2>Ikon Kota Jakarta</h2>
+      <img src="gambar/gambar1.jpg" class="img-index2">
+      <p>
+        Monumen Nasional (Monas) merupakan simbol perjuangan bangsa Indonesia
+        yang berdiri megah di pusat kota Jakarta.
+      </p>
+    </div>
+
+    <div id="Wisata" class="content-wisata">
+      <h2>Wisata Kota</h2>
+      <img src="gambar/gambar2.jpg" class="img-index2">
+      <p>
+        - Monumen Nasional (Monas) <br>
+        - Kota Tua Jakarta <br>
+        - Ancol Dreamland <br>
+        - Pantai Indah Kapuk
+      </p>
+    </div>
+
+    <div id="Budaya" class="content-budaya">
+      <h2>Budaya & Kuliner</h2>
+      <img src="gambar/gambar3.jpg" class="img-index2">
+      <img src="gambar/OIP.jpg" class="img-index2">
+      <p>
+        Budaya Betawi menjadi ciri khas Jakarta dengan seni Ondel-ondel,
+        Lenong, serta kuliner seperti kerak telor dan soto Betawi.
+      </p>
+    </div>
+
+    <footer>© AIDIL FITHROH</footer>
+
+    <script>
+      function updateJam() {
+        const now = new Date();
+        const jam = String(now.getHours()).padStart(2, "0");
+        const menit = String(now.getMinutes()).padStart(2, "0");
+        const detik = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("jam").innerHTML =
+          jam + ":" + menit + ":" + detik + " WIB";
+
+        const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+                       "Juli","Agustus","September","Oktober","November","Desember"];
+
+        document.getElementById("tanggal").innerHTML =
+          hari[now.getDay()] + ", " +
+          now.getDate() + " " +
+          bulan[now.getMonth()] + " " +
+          now.getFullYear();
+      }
+
+      setInterval(updateJam, 1000);
+      updateJam();
+    </script>
+  </body>
+</html>
